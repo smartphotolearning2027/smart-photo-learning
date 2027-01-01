@@ -6,144 +6,205 @@
 <title>Smart Teaching Board</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  padding:20px 12px;
-  background:#101e35;
-  font-family:Arial,sans-serif;
-  text-align:center;
-  color:white;
-}
-header{
-  background:#193451;
-  border:2px solid #52718d;
-  border-radius:25px;
-  padding:25px 10px;
-}
+body{margin:0;padding:20px 12px 36px;background:#101e35;font-family:Arial,sans-serif;text-align:center;color:white}
+header{background:#193451;border:2px solid #52718d;border-radius:25px;padding:25px 10px}
 h1{font-size:27px}
-.categories{
-  margin:22px 0;
-  line-height:2.5;
-  font-size:16px;
-}
-.categories span{
-  background:#087cbb;
-  padding:7px 10px;
-  border-radius:9px;
-}
-.search{
-  display:flex;
-  gap:8px;
-  margin-top:20px;
-}
-input{
-  min-width:0;
-  width:100%;
-  padding:15px;
-  border:2px solid #b7c8da;
-  border-radius:12px;
-  font-size:18px;
-}
-button{
-  background:#ff9900;
-  border:0;
-  border-radius:12px;
-  padding:12px 18px;
-  font-size:18px;
-  font-weight:bold;
-}
-#result{margin-top:25px}
-#result img{
-  width:100%;
-  max-height:500px;
-  object-fit:contain;
-  background:white;
-  border-radius:12px;
-}
-.upload{
-  background:#e8f7e9;
-  color:#172b24;
-  padding:18px;
-  border-radius:15px;
-  margin-top:25px;
-}
+.categories{margin:22px 0;line-height:2.8;font-size:16px}
+.categories button{background:#087cbb;color:white;padding:7px 12px;border-radius:9px;margin:3px;font-size:16px}
+.search{display:flex;gap:8px;margin-top:20px}
+input{min-width:0;width:100%;padding:15px;border:2px solid #b7c8da;border-radius:12px;font-size:18px}
+button{background:#ff9900;border:0;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:bold;cursor:pointer}
+button:focus,input:focus{outline:3px solid #75c9ff;outline-offset:2px}
+#result{margin-top:22px}
+.stats{margin:14px 0;color:#dcecff;font-size:15px}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;text-align:left}
+.photo-card{background:#193451;border:1px solid #52718d;border-radius:13px;padding:10px;overflow:hidden}
+.photo-card img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:9px}
+.photo-card h3{font-size:17px;margin:9px 0 4px;overflow-wrap:anywhere}
+.photo-card p{font-size:13px;color:#d6e5f5;margin:0;overflow-wrap:anywhere}
+.upload{background:#e8f7e9;color:#172b24;padding:18px;border-radius:15px;margin-top:25px}
 .upload input{margin:8px 0}
+.upload button{margin-top:8px}
+.hint{font-size:13px;color:#dcecff;margin-top:10px}
+.upload .hint{color:#355345}
+.empty{background:#193451;padding:18px;border-radius:12px}
+@media(max-width:480px){.search{gap:6px}.search button{padding:10px 13px}.search input{font-size:16px}h1{font-size:24px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🌍 SMART TEACHING BOARD</h1>
 <div class="categories">
-<span>মানুষ</span> <span>প্রাণী</span>
-<span>বস্তু</span> <span>দেশ</span>
-<span>স্থান</span> <span>বিজ্ঞান</span>
-<span>ইতিহাস</span> <span>ভূগোল</span>
+<button type="button" onclick="quickSearch('মানুষ')">মানুষ</button>
+<button type="button" onclick="quickSearch('প্রাণী')">প্রাণী</button>
+<button type="button" onclick="quickSearch('বস্তু')">বস্তু</button>
+<button type="button" onclick="quickSearch('দেশ')">দেশ</button>
+<button type="button" onclick="quickSearch('স্থান')">স্থান</button>
+<button type="button" onclick="quickSearch('বিজ্ঞান')">বিজ্ঞান</button>
+<button type="button" onclick="quickSearch('ইতিহাস')">ইতিহাস</button>
+<button type="button" onclick="quickSearch('ভূগোল')">ভূগোল</button>
 </div>
-
 <div class="search">
-<input id="search" placeholder="ছবির নাম লিখুন...">
-<button onclick="searchPhoto()">খুঁজুন</button>
+<input id="search" type="search" placeholder="ছবির নাম লিখুন / Search photo..." autocomplete="off">
+<button type="button" onclick="searchPhoto()">খুঁজুন</button>
 </div>
+<div class="hint">বাংলা বা English লিখুন। কাছাকাছি বানানও খোঁজা হবে।</div>
 </header>
 
-<div id="result"></div>
+<div id="result" aria-live="polite"></div>
 
 <div class="upload">
 <h2>📤 নিজের ছবি যোগ করুন</h2>
-<input id="photoName" placeholder="ছবির নাম লিখুন">
+<input id="photoName" placeholder="ছবির বাংলা বা প্রধান নাম লিখুন">
+<input id="photoAliases" placeholder="অন্য নাম / English name (কমা দিয়ে লিখুন)">
 <input id="photoFile" type="file" accept="image/*">
-<button onclick="uploadPhoto()">Upload Photo</button>
+<button type="button" onclick="uploadPhoto()">Upload Photo</button>
+<p class="hint">উদাহরণ: নাম “বাঘ”, অন্য নাম “Tiger, Royal Bengal Tiger”</p>
 </div>
 
 <script>
-let photos = JSON.parse(localStorage.getItem("photos") || "[]");
+const STORAGE_KEY = "photos";
+let photos = loadPhotos();
+let searchTimer = null;
 
+function loadPhotos(){
+  try{
+    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(value) ? value.filter(p => p && p.name && p.image) : [];
+  }catch(e){ return []; }
+}
+function savePhotos(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+}
+function normalize(value){
+  return String(value || "")
+    .toLocaleLowerCase()
+    .normalize("NFKC")
+    .replace(/[ঁংঃ]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+}
+function levenshtein(a,b){
+  if(a===b) return 0;
+  if(!a.length) return b.length;
+  if(!b.length) return a.length;
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];
+    for(let j=1;j<=b.length;j++){
+      cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev=cur;
+  }
+  return prev[b.length];
+}
+function namesOf(photo){
+  return [photo.name, ...(Array.isArray(photo.aliases)?photo.aliases:[])].filter(Boolean);
+}
+function scoreName(query, candidate){
+  const q=normalize(query), c=normalize(candidate);
+  if(!q || !c) return 999;
+  if(q===c) return 0;
+  if(c.includes(q) || q.includes(c)) return 1 + Math.abs(c.length-q.length)/100;
+  // Compare each word too, so a longer alternate name can still match.
+  const words=String(candidate).toLocaleLowerCase().split(/[\s,;|()[\]-]+/).filter(Boolean);
+  let best=levenshtein(q,c)/Math.max(q.length,c.length);
+  for(const word of words){
+    const w=normalize(word);
+    if(w) best=Math.min(best,levenshtein(q,w)/Math.max(q.length,w.length));
+  }
+  return best;
+}
 function searchPhoto(){
- const name=document.getElementById("search").value.trim().toLowerCase();
- const found=photos.find(p=>p.name.toLowerCase()===name);
- const result=document.getElementById("result");
-
- if(found){
-   result.innerHTML="<h2>"+found.name+"</h2>";
-   const img=document.createElement("img");
-   img.src=found.image;
-   result.appendChild(img);
- }else{
-   result.textContent="এই নামে কোনো ছবি পাওয়া যায়নি।";
- }
+  const raw=document.getElementById("search").value.trim();
+  const result=document.getElementById("result");
+  if(!raw){ renderAll(); return; }
+  const matches=photos.map(photo=>{
+    const score=Math.min(...namesOf(photo).map(n=>scoreName(raw,n)));
+    return {photo,score};
+  }).filter(x=>x.score<=0.48)
+    .sort((a,b)=>a.score-b.score);
+  renderResults(matches.map(x=>x.photo), `“${escapeHTML(raw)}” সার্চের ফলাফল`);
 }
-
+function quickSearch(value){
+  document.getElementById("search").value=value;
+  searchPhoto();
+}
+function renderAll(){
+  renderResults(photos, "সব ছবি");
+}
+function renderResults(items, heading){
+  const result=document.getElementById("result");
+  const total=photos.length;
+  result.replaceChildren();
+  const title=document.createElement("h2");
+  title.textContent=heading;
+  result.appendChild(title);
+  const stats=document.createElement("div");
+  stats.className="stats";
+  stats.textContent=`মোট ছবি: ${total}টি | পাওয়া গেছে: ${items.length}টি`;
+  result.appendChild(stats);
+  if(!items.length){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="কোনো মিল পাওয়া যায়নি। অন্য বানান বা নাম দিয়ে চেষ্টা করুন।";
+    result.appendChild(empty);
+    return;
+  }
+  const grid=document.createElement("div");
+  grid.className="results-grid";
+  items.forEach(photo=>{
+    const card=document.createElement("article");
+    card.className="photo-card";
+    const img=document.createElement("img");
+    img.src=photo.image;
+    img.alt=photo.name;
+    const name=document.createElement("h3");
+    name.textContent=photo.name;
+    card.append(img,name);
+    if(Array.isArray(photo.aliases) && photo.aliases.length){
+      const aliases=document.createElement("p");
+      aliases.textContent=photo.aliases.join(", ");
+      card.appendChild(aliases);
+    }
+    grid.appendChild(card);
+  });
+  result.appendChild(grid);
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
 function uploadPhoto(){
- const name=document.getElementById("photoName").value.trim();
- const file=document.getElementById("photoFile").files[0];
-
- if(!name || !file){
-   alert("ছবির নাম এবং ছবি নির্বাচন করুন।");
-   return;
- }
-
- if(file.size>1500000){
-   alert("অনুগ্রহ করে 1.5 MB-এর ছোট ছবি দিন।");
-   return;
- }
-
- const reader=new FileReader();
- reader.onload=function(){
-   photos.push({name:name,image:reader.result});
-   try{
-     localStorage.setItem("photos",JSON.stringify(photos));
-     alert("ছবি সফলভাবে যোগ হয়েছে!");
-     document.getElementById("photoName").value="";
-     document.getElementById("photoFile").value="";
-   }catch(e){
-     photos.pop();
-     alert("জায়গা শেষ হয়েছে। ছোট ছবি ব্যবহার করুন।");
-   }
- };
- reader.readAsDataURL(file);
+  const name=document.getElementById("photoName").value.trim();
+  const aliasText=document.getElementById("photoAliases").value.trim();
+  const file=document.getElementById("photoFile").files[0];
+  if(!name || !file){alert("ছবির নাম এবং ছবি নির্বাচন করুন।");return;}
+  if(!file.type.startsWith("image/")){alert("শুধু image ফাইল নির্বাচন করুন।");return;}
+  if(file.size>1500000){alert("অনুগ্রহ করে 1.5 MB-এর ছোট ছবি দিন।");return;}
+  const aliases=aliasText.split(",").map(s=>s.trim()).filter(Boolean);
+  const reader=new FileReader();
+  reader.onload=function(){
+    const newPhoto={name,aliases,image:reader.result};
+    photos.push(newPhoto);
+    try{
+      savePhotos();
+      alert("ছবি সফলভাবে যোগ হয়েছে!");
+      document.getElementById("photoName").value="";
+      document.getElementById("photoAliases").value="";
+      document.getElementById("photoFile").value="";
+      renderAll();
+    }catch(e){
+      photos.pop();
+      alert("ব্রাউজারের জায়গা শেষ হয়েছে। ছোট ছবি ব্যবহার করুন।");
+    }
+  };
+  reader.onerror=()=>alert("ছবিটি পড়া যায়নি। আবার চেষ্টা করুন।");
+  reader.readAsDataURL(file);
 }
+document.getElementById("search").addEventListener("input",()=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(searchPhoto,180);
+});
+renderAll();
 </script>
-
 </body>
 </html>
