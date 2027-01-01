@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Smart Teaching Board | Explore • Learn • Discover</title>
+  <title>WORD BANK | শব্দ ভান্ডার</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -80,11 +80,25 @@
       color: #ffffff;
     }
 
+    .brand-subtitle-bn {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
     .brand-subtitle {
       font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 1.4px;
       color: var(--cyan);
+      margin-top: 4px;
+    }
+
+    .brand-subtitle-bn-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
@@ -575,18 +589,12 @@
   <div class="app-container">
     <header class="brand-header">
       <div class="brand-title-row">
-        <h1>SMART TEACHING BOARD</h1>
+        <h1>WORD BANK</h1>
       </div>
+      <div class="brand-subtitle-bn">শব্দ ভান্ডার</div>
       <div class="brand-subtitle">EXPLORE • LEARN • DISCOVER</div>
+      <div class="brand-subtitle-bn-sub">অন্বেষণ • শেখা • আবিষ্কার</div>
     </header>
-
-    <section>
-      <div class="section-header">
-        <h2 class="section-title">Explore Categories</h2>
-        <span class="badge-count">21 Categories</span>
-      </div>
-      <div class="categories-grid" id="categoriesGrid"></div>
-    </section>
 
     <section class="search-row">
       <div class="search-input-wrap">
@@ -618,6 +626,14 @@
           <span>Photos Found: <strong id="foundCount">0</strong></span>
         </div>
       </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Explore Categories</h2>
+        <span class="badge-count">21 Categories</span>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
     </section>
 
     <section class="glass-card">
