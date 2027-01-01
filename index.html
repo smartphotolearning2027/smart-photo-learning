@@ -79,19 +79,27 @@
       font-weight: 900;
       letter-spacing: 1px;
       display: inline-flex;
-      gap: 2px;
+      align-items: center;
+      gap: 8px;
+      text-shadow: none;
     }
 
-    .wb-char {
-      display: inline-block;
-      text-shadow: 0 0 10px currentColor;
+    .word-part {
+      color: #0284c7;
+      text-shadow: none;
+    }
+
+    .bank-part {
+      color: #facc15;
+      text-shadow: none;
     }
 
     .brand-subtitle-bn {
       font-size: 14px;
       font-weight: 700;
-      color: #e2e8f0;
+      color: #34d399;
       margin-top: 2px;
+      text-shadow: none;
     }
 
     .brand-subtitle {
@@ -107,6 +115,7 @@
       font-weight: 500;
       color: var(--text-muted);
       margin-top: 2px;
+      text-shadow: none;
     }
 
     .top-bar {
@@ -224,13 +233,14 @@
     }
 
     .cat-label-blink {
-      font-weight: 700;
+      font-weight: 800;
+      text-shadow: none;
       animation: catBlink 1.35s ease-in-out infinite;
     }
 
     @keyframes catBlink {
-      0%, 100% { opacity: 1; filter: brightness(1.15); }
-      50% { opacity: 0.32; filter: brightness(0.8); }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.32; }
     }
 
     .search-row {
@@ -615,21 +625,29 @@
     <header class="brand-header">
       <div class="brand-title-row">
         <h1 id="wordBankTitle">
-          <span class="wb-char" style="color:#38bdf8">W</span>
-          <span class="wb-char" style="color:#facc15">O</span>
-          <span class="wb-char" style="color:#4ade80">R</span>
-          <span class="wb-char" style="color:#f472b6">D</span>
-          <span class="wb-char" style="color:transparent;width:8px"> </span>
-          <span class="wb-char" style="color:#fb923c">B</span>
-          <span class="wb-char" style="color:#a78bfa">A</span>
-          <span class="wb-char" style="color:#22d3ee">N</span>
-          <span class="wb-char" style="color:#f87171">K</span>
+          <span class="word-part">WORLD</span>
+          <span class="bank-part">BANK</span>
         </h1>
       </div>
       <div class="brand-subtitle-bn">শব্দ ভান্ডার</div>
       <div class="brand-subtitle">EXPLORE • LEARN • DISCOVER</div>
       <div class="brand-subtitle-bn-sub">খোঁজ করা • শেখা • আবিষ্কার</div>
     </header>
+
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">Search Results</h2>
+        <button class="clear-link" onclick="clearSearch()">❌ Clear Results</button>
+      </div>
+      <div class="glass-card">
+        <div id="resultsContainer"></div>
+        <div class="stats-bar">
+          <span>Total Photos: <strong id="totalCount">0</strong></span>
+          <span>|</span>
+          <span>Photos Found: <strong id="foundCount">0</strong></span>
+        </div>
+      </div>
+    </section>
 
     <section class="search-row">
       <div class="search-input-wrap">
@@ -646,21 +664,6 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         SEARCH
       </button>
-    </section>
-
-    <section>
-      <div class="section-header">
-        <h2 class="section-title">Search Results</h2>
-        <button class="clear-link" onclick="clearSearch()">Clear Results</button>
-      </div>
-      <div class="glass-card">
-        <div id="resultsContainer"></div>
-        <div class="stats-bar">
-          <span>Total Photos: <strong id="totalCount">0</strong></span>
-          <span>|</span>
-          <span>Photos Found: <strong id="foundCount">0</strong></span>
-        </div>
-      </div>
     </section>
 
     <section class="explore-section">
