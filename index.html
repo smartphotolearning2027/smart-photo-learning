@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Teaching Board</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px 12px;
+  background:#101e35;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  color:white;
+}
+header{
+  background:#193451;
+  border:2px solid #52718d;
+  border-radius:25px;
+  padding:25px 10px;
+}
+h1{font-size:27px}
+.categories{
+  margin:22px 0;
+  line-height:2.5;
+  font-size:16px;
+}
+.categories span{
+  background:#087cbb;
+  padding:7px 10px;
+  border-radius:9px;
+}
+.search{
+  display:flex;
+  gap:8px;
+  margin-top:20px;
+}
+input{
+  min-width:0;
+  width:100%;
+  padding:15px;
+  border:2px solid #b7c8da;
+  border-radius:12px;
+  font-size:18px;
+}
+button{
+  background:#ff9900;
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  font-size:18px;
+  font-weight:bold;
+}
+#result{margin-top:25px}
+#result img{
+  width:100%;
+  max-height:500px;
+  object-fit:contain;
+  background:white;
+  border-radius:12px;
+}
+.upload{
+  background:#e8f7e9;
+  color:#172b24;
+  padding:18px;
+  border-radius:15px;
+  margin-top:25px;
+}
+.upload input{margin:8px 0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌍 SMART TEACHING BOARD</h1>
+<div class="categories">
+<span>মানুষ</span> <span>প্রাণী</span>
+<span>বস্তু</span> <span>দেশ</span>
+<span>স্থান</span> <span>বিজ্ঞান</span>
+<span>ইতিহাস</span> <span>ভূগোল</span>
+</div>
+
+<div class="search">
+<input id="search" placeholder="ছবির নাম লিখুন...">
+<button onclick="searchPhoto()">খুঁজুন</button>
+</div>
+</header>
+
+<div id="result"></div>
+
+<div class="upload">
+<h2>📤 নিজের ছবি যোগ করুন</h2>
+<input id="photoName" placeholder="ছবির নাম লিখুন">
+<input id="photoFile" type="file" accept="image/*">
+<button onclick="uploadPhoto()">Upload Photo</button>
+</div>
+
+<script>
+let photos = JSON.parse(localStorage.getItem("photos") || "[]");
+
+function searchPhoto(){
+ const name=document.getElementById("search").value.trim().toLowerCase();
+ const found=photos.find(p=>p.name.toLowerCase()===name);
+ const result=document.getElementById("result");
+
+ if(found){
+   result.innerHTML="<h2>"+found.name+"</h2>";
+   const img=document.createElement("img");
+   img.src=found.image;
+   result.appendChild(img);
+ }else{
+   result.textContent="এই নামে কোনো ছবি পাওয়া যায়নি।";
+ }
+}
+
+function uploadPhoto(){
+ const name=document.getElementById("photoName").value.trim();
+ const file=document.getElementById("photoFile").files[0];
+
+ if(!name || !file){
+   alert("ছবির নাম এবং ছবি নির্বাচন করুন।");
+   return;
+ }
+
+ if(file.size>1500000){
+   alert("অনুগ্রহ করে 1.5 MB-এর ছোট ছবি দিন।");
+   return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=function(){
+   photos.push({name:name,image:reader.result});
+   try{
+     localStorage.setItem("photos",JSON.stringify(photos));
+     alert("ছবি সফলভাবে যোগ হয়েছে!");
+     document.getElementById("photoName").value="";
+     document.getElementById("photoFile").value="";
+   }catch(e){
+     photos.pop();
+     alert("জায়গা শেষ হয়েছে। ছোট ছবি ব্যবহার করুন।");
+   }
+ };
+ reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
