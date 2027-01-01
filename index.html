@@ -316,6 +316,25 @@
       gap: 12px;
     }
 
+    /* ১টা রেজাল্ট এলে মাঝখানে বড় কার্ড */
+    .results-grid.single-result {
+      display: flex;
+      justify-content: center;
+    }
+
+    .results-grid.single-result .photo-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .results-grid.single-result .photo-card img {
+      height: auto;
+      min-height: 220px;
+      max-height: 320px;
+      object-fit: contain;
+      background: rgba(9, 18, 36, 0.65);
+    }
+
     .photo-card {
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -397,6 +416,11 @@
       font-size: 13px;
       font-family: inherit;
       outline: none;
+    }
+
+    .form-control option {
+      background: #0f172a;
+      color: #f8fafc;
     }
 
     .form-control:focus {
@@ -551,6 +575,12 @@
           <label for="photoKeywords">Search Keywords</label>
           <input type="text" id="photoKeywords" class="form-control" placeholder="বাংলা, English, alternative names..." required />
         </div>
+        <div class="form-group">
+          <label for="photoCategory">Category (ক্যাটাগরি)</label>
+          <select id="photoCategory" class="form-control" required>
+            <option value="">-- Select Category --</option>
+          </select>
+        </div>
         <label class="dropzone" for="photoFile">
           <span>📁</span>
           <span id="fileNameLabel">Choose File - drag & drop or tap to browse</span>
@@ -598,6 +628,14 @@
     let photos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let activeCategory = '';
 
+    function populateCategorySelect() {
+      const select = document.getElementById('photoCategory');
+      if (!select) return;
+      select.innerHTML = '<option value="">-- Select Category --</option>' + categories.map(cat =>
+        `<option value="${cat.en}">${cat.emoji} ${cat.en} · ${cat.bn}</option>`
+      ).join('');
+    }
+
     function renderCategories() {
       const grid = document.getElementById('categoriesGrid');
       grid.innerHTML = categories.map(cat => `
@@ -610,48 +648,75 @@
 
     function selectCategory(enName) {
       activeCategory = activeCategory === enName ? '' : enName;
-      document.getElementById('searchInput').value = activeCategory;
+      document.getElementById('searchInput').value = '';
       renderCategories();
-      performSearch();
+
+      if (!activeCategory) {
+        renderEmptyState('', false);
+        return;
+      }
+
+      const filtered = photos.filter(p => (p.category || '').toLowerCase() === activeCategory.toLowerCase());
+      renderResults(filtered, activeCategory, true);
     }
 
     function performSearch() {
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = query
-        ? photos.filter(p =>
-            p.title.toLowerCase().includes(query) ||
-            p.keywords.toLowerCase().includes(query)
-          )
-        : photos;
+      activeCategory = '';
+      renderCategories();
 
-      renderResults(filtered, query);
+      if (!query) {
+        renderEmptyState('', false);
+        return;
+      }
+
+      const filtered = photos.filter(p =>
+        p.title.toLowerCase().includes(query) ||
+        p.keywords.toLowerCase().includes(query) ||
+        (p.category || '').toLowerCase().includes(query)
+      );
+
+      renderResults(filtered, query, false);
     }
 
-    function renderResults(list, query) {
+    function renderEmptyState(query, isCategoryMode) {
+      const container = document.getElementById('resultsContainer');
+      document.getElementById('totalCount').textContent = photos.length;
+      document.getElementById('foundCount').textContent = 0;
+
+      const message = isCategoryMode
+        ? `No photos found in ${query} category yet.`
+        : (query ? 'Try another keyword or upload a photo below.' : 'Search for a category or topic above to display media.');
+
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">📷</div>
+          <h3>${query ? 'No matching photos found' : 'Your searched photos will appear here'}</h3>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    function renderResults(list, query, isCategoryMode) {
       const container = document.getElementById('resultsContainer');
       document.getElementById('totalCount').textContent = photos.length;
       document.getElementById('foundCount').textContent = list.length;
 
       if (list.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-icon">📷</div>
-            <h3>${query ? 'No matching photos found' : 'Your searched photos will appear here'}</h3>
-            <p>${query ? 'Try another keyword or upload a photo below.' : 'Search for a category or topic above to display media.'}</p>
-          </div>
-        `;
+        renderEmptyState(query, isCategoryMode);
         return;
       }
 
+      const singleClass = list.length === 1 ? ' single-result' : '';
       container.innerHTML = `
-        <div class="results-grid">
+        <div class="results-grid${singleClass}">
           ${list.map(p => `
             <div class="photo-card">
               <button class="delete-btn" title="Delete" onclick="deletePhoto('${p.id}')">×</button>
               <img src="${p.dataUrl}" alt="${p.title}" />
               <div class="photo-card-body">
                 <div class="photo-card-title">${p.title}</div>
-                <div class="photo-card-cat">${p.keywords}</div>
+                <div class="photo-card-cat">${p.category ? p.category + ' · ' : ''}${p.keywords}</div>
               </div>
             </div>
           `).join('')}
@@ -663,7 +728,7 @@
       activeCategory = '';
       document.getElementById('searchInput').value = '';
       renderCategories();
-      renderResults(photos, '');
+      renderEmptyState('', false);
     }
 
     function updateFileName(input) {
@@ -675,8 +740,9 @@
       e.preventDefault();
       const title = document.getElementById('photoTitle').value.trim();
       const keywords = document.getElementById('photoKeywords').value.trim();
+      const category = document.getElementById('photoCategory').value;
       const file = document.getElementById('photoFile').files[0];
-      if (!file) return;
+      if (!file || !category) return;
 
       const reader = new FileReader();
       reader.onload = function(evt) {
@@ -684,13 +750,16 @@
           id: Date.now().toString(),
           title,
           keywords,
+          category,
           dataUrl: evt.target.result
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
         document.getElementById('uploadForm').reset();
         document.getElementById('fileNameLabel').textContent = 'Choose File - drag & drop or tap to browse';
-        performSearch();
-        showToast('Photo uploaded successfully!');
+
+        // আপলোড করার পর আলাদা করে ছবি দেখাবে না; শুধু Total Photos আপডেট হবে
+        document.getElementById('totalCount').textContent = photos.length;
+        showToast(`Saved in ${category}! Search or tap category to view.`);
       };
       reader.readAsDataURL(file);
     }
@@ -698,7 +767,12 @@
     function deletePhoto(id) {
       photos = photos.filter(p => p.id !== id);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
-      performSearch();
+      if (activeCategory) {
+        const filtered = photos.filter(p => (p.category || '').toLowerCase() === activeCategory.toLowerCase());
+        renderResults(filtered, activeCategory, true);
+      } else {
+        performSearch();
+      }
       showToast('Photo removed');
     }
 
@@ -728,8 +802,9 @@
 
     document.getElementById('searchInput').addEventListener('input', performSearch);
 
+    populateCategorySelect();
     renderCategories();
-    renderResults(photos, '');
+    renderEmptyState('', false);
   </script>
 </body>
 </html>
