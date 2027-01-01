@@ -6,44 +6,64 @@
 <title>Smart Teaching Board</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px 12px 36px;background:#101e35;font-family:Arial,sans-serif;text-align:center;color:white}
-header{background:#193451;border:2px solid #52718d;border-radius:25px;padding:25px 10px}
-h1{font-size:27px}
-.categories{margin:22px 0;line-height:2.8;font-size:16px}
-.categories button{background:#087cbb;color:white;padding:7px 12px;border-radius:9px;margin:3px;font-size:16px}
-.search{display:flex;gap:8px;margin-top:20px}
-input{min-width:0;width:100%;padding:15px;border:2px solid #b7c8da;border-radius:12px;font-size:18px}
-button{background:#ff9900;border:0;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:bold;cursor:pointer}
+body{margin:0;padding:16px 12px 32px;background:#101e35;font-family:Arial,sans-serif;text-align:center;color:white}
+header{background:#193451;border:2px solid #52718d;border-radius:20px;padding:18px 10px}
+h1{font-size:clamp(18px,4.8vw,27px);white-space:nowrap;margin:8px 0 16px;letter-spacing:.1px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;margin:14px 0 16px;padding:12px;border:1px solid #52718d;border-radius:13px;line-height:1.25}
+.categories button{background:transparent;color:white;border:1px solid #52718d;padding:5px 3px;border-radius:8px;margin:0;min-width:0;font-size:12px;line-height:1.35}
+.categories button strong{display:block;font-size:12px;font-weight:800;letter-spacing:.15px}
+.categories button span{display:block;font-size:12px;font-weight:700;color:#cfe5f8}
+.search{display:flex;gap:8px;margin-top:12px}
+input{min-width:0;width:100%;padding:13px;border:2px solid #b7c8da;border-radius:10px;font-size:16px}
+button{background:#ff9900;border:0;border-radius:10px;padding:11px 16px;font-size:16px;font-weight:bold;cursor:pointer}
 button:focus,input:focus{outline:3px solid #75c9ff;outline-offset:2px}
-#result{margin-top:22px}
-.stats{margin:14px 0;color:#dcecff;font-size:15px}
+.hint{font-size:12px;color:#dcecff;margin-top:9px}
+#result{margin-top:16px;padding:12px;border:1px solid #52718d;border-radius:15px;background:#142944}
+#result h2{margin:4px 0 8px;color:#fff;font-size:20px}
+.stats{margin:10px 0;color:#dcecff;font-size:14px}
 .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;text-align:left}
 .photo-card{background:#193451;border:1px solid #52718d;border-radius:13px;padding:10px;overflow:hidden}
 .photo-card img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:9px}
 .photo-card h3{font-size:17px;margin:9px 0 4px;overflow-wrap:anywhere}
 .photo-card p{font-size:13px;color:#d6e5f5;margin:0;overflow-wrap:anywhere}
-.upload{background:#e8f7e9;color:#172b24;padding:18px;border-radius:15px;margin-top:25px}
-.upload input{margin:8px 0}
+.upload{background:#193451;color:white;border:1px solid #52718d;padding:16px;border-radius:15px;margin-top:16px}
+.upload h2{font-size:19px;margin:2px 0 12px;color:#fff}
+.upload input{display:block;margin:8px 0;background:#fff;color:#172b24}
 .upload button{margin-top:8px}
-.hint{font-size:13px;color:#dcecff;margin-top:10px}
-.upload .hint{color:#355345}
+.upload .hint{color:#dcecff}
 .empty{background:#193451;padding:18px;border-radius:12px}
-@media(max-width:480px){.search{gap:6px}.search button{padding:10px 13px}.search input{font-size:16px}h1{font-size:24px}}
+@media(max-width:360px){h1{font-size:17px}.categories{gap:4px 5px}.categories button strong,.categories button span{font-size:11px}.search button{padding:10px 11px}}
 </style>
 </head>
 <body>
 <header>
-<h1>🌍 SMART TEACHING BOARD</h1>
+<h1>📚 SMART TEACHING BOARD 🌍</h1>
+
 <div class="categories">
-<button type="button" onclick="quickSearch('মানুষ')">মানুষ</button>
-<button type="button" onclick="quickSearch('প্রাণী')">প্রাণী</button>
-<button type="button" onclick="quickSearch('বস্তু')">বস্তু</button>
-<button type="button" onclick="quickSearch('দেশ')">দেশ</button>
-<button type="button" onclick="quickSearch('স্থান')">স্থান</button>
-<button type="button" onclick="quickSearch('বিজ্ঞান')">বিজ্ঞান</button>
-<button type="button" onclick="quickSearch('ইতিহাস')">ইতিহাস</button>
-<button type="button" onclick="quickSearch('ভূগোল')">ভূগোল</button>
+<button type="button" onclick="quickSearch('মানুষ')"><strong>PEOPLE</strong><span>মানুষ</span></button>
+<button type="button" onclick="quickSearch('প্রাণী')"><strong>ANIMAL</strong><span>প্রাণী</span></button>
+<button type="button" onclick="quickSearch('বস্তু')"><strong>OBJECTS</strong><span>বস্তু</span></button>
+<button type="button" onclick="quickSearch('দেশ')"><strong>COUNTRIES</strong><span>দেশ</span></button>
+<button type="button" onclick="quickSearch('স্থান')"><strong>PLACES</strong><span>স্থান</span></button>
+<button type="button" onclick="quickSearch('বিজ্ঞান')"><strong>SCIENCE</strong><span>বিজ্ঞান</span></button>
+<button type="button" onclick="quickSearch('ইতিহাস')"><strong>HISTORY</strong><span>ইতিহাস</span></button>
+<button type="button" onclick="quickSearch('ভূগোল')"><strong>GEOGRAPHY</strong><span>ভূগোল</span></button>
+<button type="button" onclick="quickSearch('ফল')"><strong>FRUITS</strong><span>ফল</span></button>
+<button type="button" onclick="quickSearch('ফুল')"><strong>FLOWERS</strong><span>ফুল</span></button>
+<button type="button" onclick="quickSearch('শাকসবজি')"><strong>VEGETABLES</strong><span>শাকসবজি</span></button>
+<button type="button" onclick="quickSearch('যানবাহন')"><strong>VEHICLES</strong><span>যানবাহন</span></button>
+<button type="button" onclick="quickSearch('বাদ্যযন্ত্র')"><strong>MUSIC</strong><span>বাদ্যযন্ত্র</span></button>
+<button type="button" onclick="quickSearch('রং')"><strong>COLOURS</strong><span>রং</span></button>
+<button type="button" onclick="quickSearch('বর্ণমালা')"><strong>NUMBERS &amp; ABC</strong><span>বর্ণমালা</span></button>
+<button type="button" onclick="quickSearch('মহাকাশ')"><strong>SPACE</strong><span>মহাকাশ</span></button>
+<button type="button" onclick="quickSearch('খেলাধুলা')"><strong>SPORTS</strong><span>খেলাধুলা</span></button>
+<button type="button" onclick="quickSearch('সংস্কৃতি')"><strong>CULTURE</strong><span>সংস্কৃতি</span></button>
+<button type="button" onclick="quickSearch('আবহাওয়া')"><strong>WEATHER</strong><span>আবহাওয়া</span></button>
+<button type="button" onclick="quickSearch('পোকামাকড়')"><strong>INSECTS</strong><span>পোকামাকড়</span></button>
+<button type="button" onclick="quickSearch('মাছ')"><strong>FISH</strong><span>মাছ</span></button>
+<button type="button" onclick="quickSearch('পাখি')"><strong>BIRDS</strong><span>পাখি</span></button>
 </div>
+
 <div class="search">
 <input id="search" type="search" placeholder="ছবির নাম লিখুন / Search photo..." autocomplete="off">
 <button type="button" onclick="searchPhoto()">খুঁজুন</button>
@@ -73,9 +93,11 @@ function loadPhotos(){
     return Array.isArray(value) ? value.filter(p => p && p.name && p.image) : [];
   }catch(e){ return []; }
 }
+
 function savePhotos(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
 }
+
 function normalize(value){
   return String(value || "")
     .toLocaleLowerCase()
@@ -83,6 +105,7 @@ function normalize(value){
     .replace(/[ঁংঃ]/g, "")
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
+
 function levenshtein(a,b){
   if(a===b) return 0;
   if(!a.length) return b.length;
@@ -97,15 +120,16 @@ function levenshtein(a,b){
   }
   return prev[b.length];
 }
+
 function namesOf(photo){
   return [photo.name, ...(Array.isArray(photo.aliases)?photo.aliases:[])].filter(Boolean);
 }
+
 function scoreName(query, candidate){
   const q=normalize(query), c=normalize(candidate);
   if(!q || !c) return 999;
   if(q===c) return 0;
   if(c.includes(q) || q.includes(c)) return 1 + Math.abs(c.length-q.length)/100;
-  // Compare each word too, so a longer alternate name can still match.
   const words=String(candidate).toLocaleLowerCase().split(/[\s,;|()[\]-]+/).filter(Boolean);
   let best=levenshtein(q,c)/Math.max(q.length,c.length);
   for(const word of words){
@@ -114,6 +138,7 @@ function scoreName(query, candidate){
   }
   return best;
 }
+
 function searchPhoto(){
   const raw=document.getElementById("search").value.trim();
   const result=document.getElementById("result");
@@ -125,13 +150,16 @@ function searchPhoto(){
     .sort((a,b)=>a.score-b.score);
   renderResults(matches.map(x=>x.photo), `“${escapeHTML(raw)}” সার্চের ফলাফল`);
 }
+
 function quickSearch(value){
   document.getElementById("search").value=value;
   searchPhoto();
 }
+
 function renderAll(){
   renderResults(photos, "সব ছবি");
 }
+
 function renderResults(items, heading){
   const result=document.getElementById("result");
   const total=photos.length;
@@ -170,9 +198,11 @@ function renderResults(items, heading){
   });
   result.appendChild(grid);
 }
+
 function escapeHTML(value){
   return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
+
 function uploadPhoto(){
   const name=document.getElementById("photoName").value.trim();
   const aliasText=document.getElementById("photoAliases").value.trim();
@@ -200,10 +230,12 @@ function uploadPhoto(){
   reader.onerror=()=>alert("ছবিটি পড়া যায়নি। আবার চেষ্টা করুন।");
   reader.readAsDataURL(file);
 }
+
 document.getElementById("search").addEventListener("input",()=>{
   clearTimeout(searchTimer);
   searchTimer=setTimeout(searchPhoto,180);
 });
+
 renderAll();
 </script>
 </body>
