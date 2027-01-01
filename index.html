@@ -403,21 +403,9 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(244, 63, 94, 0.55);
-      animation: searchBtnLightBlink 1.15s ease-in-out infinite;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
       transition: transform 0.15s ease;
       flex-shrink: 0;
-    }
-
-    @keyframes searchBtnLightBlink {
-      0%, 100% {
-        box-shadow: 0 0 10px rgba(244, 63, 94, 0.65), 0 0 20px rgba(245, 158, 11, 0.45);
-        filter: brightness(1.08);
-      }
-      50% {
-        box-shadow: 0 0 4px rgba(16, 185, 129, 0.3);
-        filter: brightness(0.92);
-      }
     }
 
     .search-btn:hover {
@@ -580,6 +568,32 @@
       color: #f87171;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    .results-card-glow {
+      position: relative;
+      z-index: 1;
+      background: #f8fafc;
+      border: 3px solid transparent;
+    }
+
+    .results-card-glow::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 18px;
+      background: conic-gradient(from var(--angle, 0deg), #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ec4899, #ef4444);
+      z-index: -1;
+      animation: searchLightSpin 3s linear infinite;
+    }
+
+    .results-card-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background: #f8fafc;
+      z-index: -1;
     }
 
     .upload-card-rainbow {
@@ -763,7 +777,7 @@
         <h2 class="section-title">Search Results</h2>
         <button class="clear-link" onclick="clearSearch()">❌ Clear Results</button>
       </div>
-      <div class="glass-card">
+      <div class="glass-card results-card-glow">
         <div id="resultsContainer"></div>
         <div class="stats-bar">
           <span>Total Photos: <strong id="totalCount">0</strong></span>
